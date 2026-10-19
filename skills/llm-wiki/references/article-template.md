@@ -16,7 +16,9 @@ open_questions: {{true if body contains any "> [!question]" callout — powers t
 ---
 
 > [!summary]
-> {{One-paragraph summary of the article. What it covers, why it matters in this wiki.}}
+> {{One lead sentence: what the article covers and why it matters in this wiki.}}
+> - {{3-6 bullets: the main claims or findings, each one line}}
+> - {{...}}
 
 ## {{First body section}}
 

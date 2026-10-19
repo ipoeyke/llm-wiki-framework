@@ -50,6 +50,7 @@ This step has the flavor-specific behavior. Delegate to the `obsidian-markdown` 
    - `open-question` — an unresolved research question. Linked from `> [!question]` callouts in other articles.
    - `hypothesis` — a stronger claim worth defending; cite evidence pulling for and against.
 3. **Voice:** rigorous and hedged. "The paper claims X" / "The authors argue Y", never "X is true." Qualify conclusions by evidence quality.
+3a. **Layout and generality** (`wiki.config.md`, Style rules). Bullets over long paragraphs: summary callout as a lead sentence plus bullets, method as a numbered list, results as bullets, each insight as a bold claim sentence followed by evidence bullets. If a `humanizer` skill is installed, load it before writing prose and follow it, keeping the hedged voice and bold leads. Describe the source on its own terms; never frame it around a specific product or use case.
 4. **Citation discipline:** every nontrivial claim has a `> [!source]` callout or an inline wikilink to the raw source. Untraceable claims are a smell — flag them as `> [!question]` for follow-up.
 5. **Personal-note handling:** if `content_type: personal-note`, the content surfaces only as `> [!question]` callouts in the relevant articles. **Never cite a personal-note as if it were external evidence.**
 6. **Cross-link aggressively.** A single new source typically touches 5–15 pages. Use `[[Article]]`, `[[Article|display text]]`, `[[Article#Heading]]` (delegate to `obsidian-markdown`).

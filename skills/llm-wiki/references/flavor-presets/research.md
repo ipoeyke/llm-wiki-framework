@@ -13,6 +13,9 @@ For personal research wikis — typically NLP, ML, systems papers, blog posts, r
 
 - **Voice:** rigorous and hedged. Use "the paper claims" / "the authors argue" — not "X is true". Conclusions get qualified by evidence quality.
 - **Length:** concepts grow as evidence accumulates; no fixed cap. Papers are typically 200–500 words plus a method box.
+- **Layout:** prefer bullets over long paragraphs. The `> [!summary]` callout is one lead sentence plus 3-6 bullets. In the summary section, write construction or method as a numbered list and tasks, results and ablations as bullets. In the insights section, each point is a bold claim sentence followed by 2-4 evidence bullets, not a paragraph. A paragraph is fine where one sentence is enough or an argument cannot be split. Existing pages are converted only when they are already being rewritten for another reason, never in bulk.
+- **General, not application-specific:** articles describe the source on its own terms and relate it to other wiki pages. Never frame a summary, insight or `> [!question]` around a particular product, project or use case the wiki owner is building. Application angles belong in query answers or in a separate `hypothesis` page.
+- **Prose:** if a `humanizer` skill is installed, load it before writing or rewriting article prose and follow its rules. Keep the hedging required by Voice and keep bold leads on paragraphs and bullets.
 - **Citation:** every nontrivial claim has a `> [!source]` callout or an inline wikilink to the raw source. Untraceable claims are a smell.
 - **What to expand:** mechanisms, ablations, failure modes, surprising results, contrary evidence.
 - **What to summarize:** background you already have elsewhere in the wiki — link out instead of repeating.

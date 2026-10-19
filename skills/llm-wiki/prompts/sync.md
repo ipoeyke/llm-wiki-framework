@@ -19,6 +19,7 @@ None. Sync operates on the delta since the last sync.
 3. **For each new `raw/` file, run the Ingest compile step** for the current flavor (read from `wiki.config.md`):
    - Load `prompts/ingest/<flavor>.md` and execute Step 2 (Compile) onward — Step 1 (Fetch) is already done; these files exist.
    - Apply the same `> [!conflict]` discipline, page-type vocabulary, voice, and personal-note handling.
+   - Apply the **Layout** and **General, not application-specific** style rules from `wiki.config.md` when the flavor defines them (bullets over long paragraphs; insights as a bold claim plus evidence bullets; no use-case framing) to new pages and to any section you rewrite during a cascade. Do not reformat untouched sections of existing pages.
    - **Write-time admission first** (Step 2.0 of the ingest prompt): decide new page, update existing page, or merge-only before writing anything.
    - Every new article gets `catalog:` (one double-quoted sentence, at most 25 words) and `status: active`. Do not write `review_by`; step 5 computes it.
    - **Successor (no retirement):** when a new page describes the direct successor of an existing page's subject (a new version of the same product, model, spec or standard that replaces it), leave the predecessor `status: active` and write no `supersedes` or `superseded_by`. Cascade a dated successor subsection and link onto the predecessor, and add `Supersession candidate: [[Old]] by [[New]]` to the log entry. Retirement happens only in the consolidation pass.
