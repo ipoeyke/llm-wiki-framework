@@ -40,6 +40,7 @@ Never delete a file. Never touch `raw/`.
 - **Outdated warning.** Add one `> [!warning]` line naming the newer evidence and bump `updated`.
 - **Split.** Create each child page with full frontmatter (`title`, `summary`, `catalog`, `topics`, `sources` limited to the raw files its sections cite, `type`, `created`, `updated`, `archived: false`, `status: active`). Move the sections verbatim. In the parent, replace each moved section with its summary and a link to the child, and trim `sources` to what the parent still cites. Repoint inbound `[[Parent#Moved Section]]` links to the child.
 - **Link orphans.** Add links in the named pages, first mention only, same matching rules as the sync backlink step.
+- **Trim summaries on touch.** On every active page this pass edits or creates, cut a `summary:` longer than two sentences or 60 words down to the cap. Leave pages the pass does not otherwise touch.
 
 ## 4. Regenerate and verify
 
