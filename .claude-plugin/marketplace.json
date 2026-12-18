@@ -1,13 +1,13 @@
 {
   "name": "llm-wiki-framework",
-  "description": "Obsidian-native LLM Wiki for Claude Code: init, ingest, sync, query, lint, and weekly digest.",
+  "description": "Obsidian-native LLM Wiki for Claude Code: init, ingest, sync, query, connect, lint, consolidate, and weekly digest.",
   "owner": { "name": "ipoeyke" },
   "plugins": [
     {
       "name": "wiki",
       "source": { "source": "github", "repo": "ipoeyke/llm-wiki-framework" },
-      "description": "Init, ingest, sync, query, lint, and digest an Obsidian LLM wiki.",
-      "version": "0.1.0",
+      "description": "Init, ingest, sync, query, connect, lint, consolidate and digest an Obsidian LLM wiki.",
+      "version": "0.2.0",
       "license": "MIT",
       "keywords": ["obsidian", "wiki", "knowledge-management", "llm"],
       "category": "productivity"

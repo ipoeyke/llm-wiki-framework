@@ -1,8 +1,8 @@
 {
   "name": "wiki",
   "displayName": "LLM Wiki",
-  "version": "0.1.0",
-  "description": "Obsidian-native LLM Wiki: init, ingest, sync, query, lint, weekly digest.",
+  "version": "0.2.0",
+  "description": "Obsidian-native LLM Wiki: init, ingest, sync, query, connect, lint, consolidate, weekly digest.",
   "author": { "name": "ipoeyke" },
   "repository": "https://github.com/ipoeyke/llm-wiki-framework",
   "license": "MIT",

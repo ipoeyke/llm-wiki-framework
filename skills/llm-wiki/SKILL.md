@@ -1,10 +1,10 @@
 ---
 name: llm-wiki
-description: Maintains a compounding, cross-referenced Obsidian wiki on top of a raw/ source archive. Use when the user wants to initialize a wiki vault, ingest sources, sync clippings, query their wiki, lint it, or produce a weekly digest. Triggers on phrases like "initialize this vault as a wiki", "ingest this URL", "what do I know about X from my wiki", "lint the wiki", "weekly digest".
+description: Maintains a compounding, cross-referenced Obsidian wiki on top of a raw/ source archive. Use when the user wants to initialize a wiki vault, ingest sources, sync clippings, query their wiki, file an observation or link they thought of, lint it, consolidate it, or produce a weekly digest. Triggers on phrases like "initialize this vault as a wiki", "ingest this URL", "what do I know about X from my wiki", "lint the wiki", "add this link to the wiki", "consolidate the wiki", "weekly digest".
 license: MIT
 disable-model-invocation: true
 metadata:
-  version: 0.1.0
+  version: 0.2.0
 ---
 
 # LLM Wiki
@@ -79,14 +79,14 @@ Per-vault prompts under `prompts/` override the skill's defaults at `prompts/`. 
 
 ## Operations
 
-Seven operations. Each has a dedicated prompt file. Read the relevant prompt **before** acting on a trigger.
+Eight operations. Each has a dedicated prompt file. Read the relevant prompt **before** acting on a trigger.
 
 ### Execution: delegate the heavy operations to a subagent
 
 **Ingest, Sync, Lint, Digest, and Consolidate are compile-heavy** — they read many sources (often large PDFs and web pages), write and cascade-update many `wiki/` files, and produce large tool outputs. Running them inline burns the main agent's context on material the user never needs to see. **Do not perform these operations inline. Spawn a subagent (Agent tool, `general-purpose`) to do the work, and relay its compact report.** Run several in parallel (one Agent call per source) when ingesting a batch of independent sources.
 
 - **Delegate:** Ingest, Sync, Lint, Digest, Consolidate.
-- **Keep on the main thread:** Init (interactive — batched question + confirmation before writing) and Query (the answer is the deliverable the user reads now).
+- **Keep on the main thread:** Init (interactive — batched question + confirmation before writing), Query (the answer is the deliverable the user reads now) and Connect (a handful of edits the user reads now).
 
 When you delegate, give the subagent everything it needs to run autonomously and match the vault, and require it to self-verify and report compactly. The subagent prompt MUST include:
 
@@ -120,7 +120,7 @@ Init is a one-time bootstrap, not a recurring operation, so its full agentic flo
    - Write `wiki/index.md` from `references/index-template.md` (empty heading shape). From the first compile on, `wiki_maint.py index` regenerates it.
    - Write `wiki/index.base` from `references/index-base-template.base` (nine default views — delegate Bases syntax to `obsidian-bases`).
    - Touch `wiki/log.md`.
-   - Copy the chosen flavor's ingest prompt to vault: `prompts/ingest/<flavor>.md` → `prompts/ingest.md`. Copy flat `prompts/{sync,query,lint,digest,consolidate}.md` as-is.
+   - Copy the chosen flavor's ingest prompt to vault: `prompts/ingest/<flavor>.md` → `prompts/ingest.md`. Copy flat `prompts/{sync,query,connect,lint,digest,consolidate}.md` as-is.
    - Copy `scripts/wiki_maint.py` to `prompts/tools/wiki_maint.py`. It needs Python 3 with PyYAML.
    - Write `.obsidian/app.json` with `userIgnoreFilters: ["raw/", "prompts/", "digests/", "reports/", "wiki.config.md", "wiki/index.md", "wiki/log.md", "/\\.base$/", "/_index\\.md$/"]` so that only compiled wiki articles appear in Obsidian's graph view and link suggestions — everything else (sources, operation prompts, digests, consolidation reports, config, indexes, log, and Bases files) is plumbing. If `.obsidian/app.json` already exists, merge these entries into any existing `userIgnoreFilters` array instead of overwriting the file — it holds other user settings.
    - Append init entry to `wiki/log.md`:
@@ -145,6 +145,12 @@ Read `prompts/sync.md`.
 Triggers: "what do I know about X?", "summarize my notes on Y", "compare A and B from my wiki", any question in a vault initialized as an LLM wiki.
 
 Read `prompts/query.md`.
+
+### Connect
+
+Triggers: `/wiki:connect`, "add this link to the wiki", "note that X relates to Y", "file this observation".
+
+Read `prompts/connect.md`. Saves the user's observation as a `personal-note` raw file and attaches it to the few articles it concerns, editing nothing else.
 
 ### Lint
 
@@ -227,6 +233,7 @@ prompts/
 │   └── domain.md
 ├── sync.md
 ├── query.md
+├── connect.md
 ├── lint.md
 ├── digest.md
 └── consolidate.md

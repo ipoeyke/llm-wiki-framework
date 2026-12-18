@@ -6,7 +6,7 @@ Packaged as a Claude Code plugin: a skill plus `/wiki:*` slash commands and a de
 
 ## What you get
 
-Seven operations, all running locally:
+Eight operations, all running locally:
 
 | Operation | What it does |
 |---|---|
@@ -14,6 +14,7 @@ Seven operations, all running locally:
 | **Ingest** | Add a single source (URL, file, pasted text, Web Clipper output, MCP-sourced content) — fetches, normalizes into `raw/<topic>/YYYY-MM-DD-<slug>.md`, then compiles into wiki articles with cascade updates. |
 | **Sync** | Batch-process all new `raw/` sources since the last sync, consolidating cascade updates. |
 | **Query** | Answer from the wiki, grounded in wiki articles (never silently from training priors). Optionally archive the answer as a new article. |
+| **Connect** | File a link or observation you thought of: saved verbatim as a personal note in `raw/`, attached as a question callout to the few articles it concerns, with those articles linked to each other. Nothing else is edited. |
 | **Lint** | Auto-fix deterministic issues (index drift, dead wikilinks with one match, missing frontmatter defaults, `open_questions` flag drift, unquoted YAML colons, unlinked first mentions of new pages). Report heuristic findings (contradictions, orphans, thin pages) — never silently rewrite. |
 | **Digest** | Render the period's activity as a self-contained HTML recap with `obsidian://` deep-links back to articles. |
 | **Consolidate** | Keep the wiki bounded: merge, split oversized pages, supersede and link orphans on its own, backing up first and writing a report that records each change. Sync starts it when it is due. |
@@ -53,7 +54,7 @@ Or install manually into `~/.claude/skills/` (or wherever your Claude Code skill
 /plugin install wiki@llm-wiki-framework
 ```
 
-You get `/wiki:init`, `/wiki:ingest`, `/wiki:sync`, `/wiki:query`, `/wiki:lint`, `/wiki:digest`, `/wiki:consolidate`, the `init_wiki.sh` scaffolding script, and the `wiki_maint.py` maintenance script (Python 3 with PyYAML).
+You get `/wiki:init`, `/wiki:ingest`, `/wiki:sync`, `/wiki:query`, `/wiki:connect`, `/wiki:lint`, `/wiki:digest`, `/wiki:consolidate`, the `init_wiki.sh` scaffolding script, and the `wiki_maint.py` maintenance script (Python 3 with PyYAML).
 
 ## Quickstart
 

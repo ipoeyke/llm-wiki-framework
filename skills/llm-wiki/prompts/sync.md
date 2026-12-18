@@ -14,7 +14,7 @@ None. Sync operates on the delta since the last sync.
 
 ## Behavior
 
-1. **Determine the delta.** Find every `raw/<topic>/*.md` file with `collected` (or filesystem mtime as fallback) newer than the last sync timestamp. The last-sync timestamp is recorded in `wiki/log.md` (the most recent `## [YYYY-MM-DD] sync` or `## [YYYY-MM-DD] init` entry).
+1. **Determine the delta.** Find every `raw/<topic>/*.md` file with `collected` (or filesystem mtime as fallback) newer than the last sync timestamp. Skip any file whose frontmatter has `compiled_by: connect`: Connect has already attached it to its pages. The last-sync timestamp is recorded in `wiki/log.md` (the most recent `## [YYYY-MM-DD] sync` or `## [YYYY-MM-DD] init` entry).
 2. **Relocate Web-Clipper drops** out of `raw/inbox/` or `raw/<numeric-course-id>/` into subject-matter topic directories (`raw/cryptography/`, etc.) per the **topics-are-subject-matter** rule. Ask the user when the right topic isn't obvious. Update each file's `topics` frontmatter to match its new location.
 3. **For each new `raw/` file, run the Ingest compile step** for the current flavor (read from `wiki.config.md`):
    - Load `prompts/ingest/<flavor>.md` and execute Step 2 (Compile) onward — Step 1 (Fetch) is already done; these files exist.
