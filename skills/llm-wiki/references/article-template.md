@@ -1,6 +1,6 @@
 ---
 title: {{Article title}}
-summary: {{One-line summary.}}
+summary: "{{At most two sentences and 60 words: what the page covers and its main finding. Dates, numbers and caveats belong in the body.}}"
 catalog: "{{One sentence, at most 25 words: what it is and its one distinguishing claim. This is the article's row in wiki/<topic>/_index.md. Do not repeat the title.}}"
 topics: [{{topic}}]
 sources:
